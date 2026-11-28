@@ -31,7 +31,7 @@ export default function SnippetCreatePage() {
         <p className="eyebrow">Add to your library</p>
         <h1 className="page-heading">New snippet</h1>
         <p className="page-description">
-          Give your code a name so it's easy to find later.
+          Give your code a name so it&apos;s easy to find later.
         </p>
 
         <form action={createSnippet} className="form-fields">
