@@ -24,39 +24,55 @@ export default async function SnippetShowPage(props: SnippetShowPageProps) {
 
   return (
     <section>
-      <Link href="/" className="back-link">
-        <span aria-hidden="true">&larr;</span> All snippets
+      <Link href='/' className='back-link'>
+        <span aria-hidden='true'>&larr;</span> All snippets
       </Link>
-      <div className="detail-top">
+      <div className='detail-top'>
         <div>
-          <p className="eyebrow">Snippet &middot; JavaScript</p>
-          <h1 className="page-heading">{snippet.title}</h1>
+          <p className='eyebrow'>Snippet &middot; JavaScript</p>
+          <h1 className='page-heading'>{snippet.title}</h1>
         </div>
-        <div className="detail-actions">
+        <div className='detail-actions'>
           <Link
             href={`/snippets/${snippet.id}/edit`}
-            className="button button-quiet"
+            className='button button-quiet'
           >
             Edit
           </Link>
           <form action={deleteSnippetAction}>
-            <button className="button button-danger" type="submit" aria-label={`Delete ${snippet.title}`}>
+            <button
+              className='button button-danger'
+              type='submit'
+              aria-label={`Delete ${snippet.title}`}
+            >
               Delete
             </button>
           </form>
         </div>
       </div>
-      <div className="code-panel">
-        <div className="code-toolbar">
-          <span className="window-dots" aria-hidden="true">
+      <div className='code-panel'>
+        <div className='code-toolbar'>
+          <span className='window-dots' aria-hidden='true'>
             <i />
             <i />
             <i />
           </span>
           <span>JavaScript</span>
         </div>
-        <pre className="code-content"><code>{snippet.code}</code></pre>
+        <pre className='code-content'>
+          <code>{snippet.code}</code>
+        </pre>
       </div>
     </section>
   );
+}
+
+export async function generateStaticParams() {
+  const snippets = await db.snippet.findMany();
+
+  return snippets.map((snippet) => {
+    return {
+      id: snippet.id.toString(),
+    };
+  });
 }

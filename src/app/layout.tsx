@@ -20,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={inter.className} suppressHydrationWarning>
         <div className="site-shell">
           <header className="site-header">
             <Link className="brand" href="/" aria-label="Snippets home">
